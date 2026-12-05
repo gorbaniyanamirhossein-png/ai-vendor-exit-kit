@@ -240,6 +240,27 @@
       ul.gaps li{margin:5px 0;font-size:15px}
       ul.gaps li::marker{color:var(--bad)}
 
+      /* ---------- Offer / review CTA ---------- */
+      a.btn{text-decoration:none}
+      .hero-cta{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:20px}
+      .hero-cta .price-note{font-size:14px;color:var(--muted)}
+      .hero-cta .price-note b{color:var(--ink);font-family:var(--mono);font-size:15px}
+      .offer{
+        background:var(--accent-soft);border:1px solid var(--accent);
+        border-radius:var(--radius);padding:22px;
+      }
+      .offer-top{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:flex-start;justify-content:space-between}
+      .offer h3{margin:0 0 6px;font-size:20px;font-weight:800;letter-spacing:-0.01em}
+      .offer p{margin:0;max-width:62ch}
+      .offer .price{font-family:var(--mono);font-size:36px;font-weight:600;color:var(--accent-strong);line-height:1;white-space:nowrap}
+      .offer .price small{display:block;font-size:12px;font-weight:500;color:var(--muted);margin-top:7px;letter-spacing:.02em}
+      .offer ul{margin:14px 0 0;padding-left:20px}
+      .offer ul li{margin:6px 0;font-size:15px}
+      .offer ol.steps{margin:14px 0 0;padding-left:20px}
+      .offer ol.steps li{margin:6px 0;font-size:15px}
+      .offer .offer-label{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--accent-strong);margin:20px 0 0}
+      .offer .fineprint{font-size:13.5px;color:var(--muted);margin-top:18px;max-width:68ch}
+
       /* ---------- Report ---------- */
       #reportPreview{
         background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
@@ -289,6 +310,10 @@
           <span class="badge">WORKS OFFLINE ONCE LOADED</span>
           <span class="badge neutral">OPERATIONAL GUIDANCE — NOT LEGAL ADVICE</span>
         </div>
+        <div class="hero-cta">
+          <a class="btn" href="#review">Get a done-for-you review</a>
+          <span class="price-note">One company, one vendor exit — <b>$199</b> fixed. The kit below stays free.</span>
+        </div>
       </header>
 
       <nav class="toc" aria-label="Kit sections">
@@ -300,6 +325,7 @@
           <li><a href="#revoke"><span class="n">05</span>Revoke &amp; delete</a></li>
           <li><a href="#summary"><span class="n">06</span>Risk summary</a></li>
           <li><a href="#report"><span class="n">07</span>Exit report</a></li>
+          <li><a href="#review"><span class="n">$</span>Review — $199</a></li>
         </ul>
       </nav>
 
@@ -533,6 +559,51 @@ Please reply to this email. Thank you.</textarea>
           browser; closing the tab discards everything that is not in a downloaded report.
         </div>
         <footer>AI Vendor Exit Kit — a local working tool. No account, no upload, no tracking.</footer>
+      </section>
+
+      <!-- ================= 8. PAID REVIEW ================= -->
+      <section id="review">
+        <div class="sec-head"><span class="num">08</span><h2>Done-for-you exit review</h2></div>
+        <p class="sec-sub">The kit above is free and stays fully usable on your own. If you would rather have
+          the exit checked for you, order a one-company review instead of working through every step yourself.</p>
+
+        <div class="offer">
+          <div class="offer-top">
+            <div>
+              <h3>AI Vendor Exit Review — one company</h3>
+              <p>A review of one company's exit from one AI vendor, based on the materials you share by email:
+                your vendor inventory, a sample of the vendor's export, and the contract points you can find.</p>
+            </div>
+            <div class="price">$199<small>FIXED · ONE COMPANY</small></div>
+          </div>
+
+          <p class="offer-label">WHAT YOU RECEIVE</p>
+          <ul>
+            <li><b>A written report</b> covering export completeness, contract gaps, and your revocation &amp; deletion evidence.</li>
+            <li><b>A prioritized fix list</b> — the gaps to close first, in order, before you give the vendor notice.</li>
+            <li><b>The exact questions to send your vendor</b> for anything missing from the export or the contract.</li>
+          </ul>
+
+          <p class="offer-label">HOW IT WORKS</p>
+          <ol class="steps">
+            <li><b>Email your request</b> — the button below opens an email to
+              gorbaniyanamirhossein@gmail.com with the subject “AI Vendor Exit Review”. Say which vendor you
+              want to leave and what you need checked.</li>
+            <li><b>Scope is confirmed first</b> — you get a reply confirming exactly what the review covers
+              before anything is owed.</li>
+            <li><b>Payment is arranged by crypto after scope confirmation</b> — payment details are shared
+              privately at that point; no wallet address is published on this page.</li>
+            <li><b>Your report and fix list are delivered</b> based on the confirmed scope.</li>
+          </ol>
+
+          <div class="btnrow">
+            <a class="btn" href="mailto:gorbaniyanamirhossein@gmail.com?subject=AI%20Vendor%20Exit%20Review&amp;body=Company%3A%0D%0AVendor%20we%20want%20to%20exit%3A%0D%0AWhat%20we%20need%20checked%3A%0D%0A">Request the $199 review by email</a>
+          </div>
+
+          <p class="fineprint">This is an operational review, not legal advice, and it does not guarantee
+            regulatory compliance — confirm the legal points with your own adviser. Nothing about the free kit
+            changes: it keeps running locally in your browser whether or not you order a review.</p>
+        </div>
       </section>
 
     </div>
