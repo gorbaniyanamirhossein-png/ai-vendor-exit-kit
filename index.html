@@ -1,0 +1,1134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>AI Vendor Exit Kit</title>
+<meta name="description" content="Free local AI vendor exit kit: check export completeness, plan access revocation, contract clauses, deletion evidence, and generate an exit report.">
+<link rel="canonical" href="https://gorbaniyanamirhossein-png.github.io/ai-vendor-exit-kit/">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --bg:#f5f7f5;
+        --surface:#ffffff;
+        --surface-2:#eef2ef;
+        --ink:#16211c;
+        --muted:#5a675f;
+        --line:#d9e0da;
+        --accent:#0d7268;
+        --accent-strong:#095a52;
+        --accent-soft:#e2f0ec;
+        --good:#177245;
+        --good-soft:#e3f2e7;
+        --warn:#9a6206;
+        --warn-soft:#fbf0d7;
+        --bad:#b3261e;
+        --bad-soft:#fbe7e4;
+        --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+        --sans:"Archivo",-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+        --radius:14px;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#0f1512;
+          --surface:#171f1a;
+          --surface-2:#1d2821;
+          --ink:#e9efeb;
+          --muted:#a3b3a9;
+          --line:#2b3830;
+          --accent:#3ec2ab;
+          --accent-strong:#6fd8c3;
+          --accent-soft:#17332c;
+          --good:#5cc98a;
+          --good-soft:#17301f;
+          --warn:#e3b34e;
+          --warn-soft:#38300f;
+          --bad:#f08a80;
+          --bad-soft:#3a1d1a;
+        }
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{
+        margin:0;background:var(--bg);color:var(--ink);
+        font-family:var(--sans);font-size:16px;line-height:1.55;
+        -webkit-font-smoothing:antialiased;
+      }
+      button,[role="button"],select,summary,input:not([type="checkbox"]){min-height:2.5rem}
+      .wrap{max-width:980px;margin:0 auto;padding:0 16px 64px}
+
+      /* ---------- Hero ---------- */
+      .hero{padding:34px 0 8px}
+      .hero h1{
+        font-size:clamp(30px,6vw,46px);line-height:1.08;font-weight:800;
+        letter-spacing:-0.02em;margin:0 0 12px;max-width:16ch;
+      }
+      .hero p.lede{font-size:17px;color:var(--muted);max-width:62ch;margin:0 0 18px}
+      .hero p.lede strong{color:var(--ink)}
+      .badges{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
+      .badge{
+        font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.02em;
+        background:var(--accent-soft);color:var(--accent-strong);
+        border:1px solid var(--line);border-radius:999px;padding:6px 12px;
+      }
+      .badge.neutral{background:var(--surface-2);color:var(--muted)}
+
+      /* ---------- Nav ---------- */
+      nav.toc{
+        position:sticky;top:0;z-index:20;background:var(--bg);
+        padding:12px 0 10px;margin-top:14px;border-bottom:1px solid var(--line);
+      }
+      nav.toc ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+      nav.toc a{
+        display:inline-flex;align-items:center;min-height:36px;
+        text-decoration:none;color:var(--ink);font-weight:600;font-size:14px;
+        background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 14px;
+      }
+      nav.toc a:hover{border-color:var(--accent);color:var(--accent-strong)}
+      nav.toc a .n{font-family:var(--mono);color:var(--accent);margin-right:7px;font-size:12px}
+
+      /* ---------- Sections & cards ---------- */
+      section{padding-top:38px;scroll-margin-top:76px}
+      .sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
+      .sec-head .num{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--accent)}
+      .sec-head h2{font-size:clamp(22px,4.5vw,28px);font-weight:800;letter-spacing:-0.015em;margin:0}
+      .sec-sub{color:var(--muted);max-width:66ch;margin:0 0 18px}
+      .card{
+        background:var(--surface);border:1px solid var(--line);
+        border-radius:var(--radius);padding:18px;margin-bottom:16px;
+      }
+      .card h3{margin:0 0 4px;font-size:17px;font-weight:700}
+      .card h3:first-child{margin-top:0}
+      .hint{font-size:13.5px;color:var(--muted);margin:4px 0 12px}
+      .sample-tag{
+        display:inline-block;font-family:var(--mono);font-size:11px;font-weight:600;
+        background:var(--warn-soft);color:var(--warn);border-radius:6px;padding:2px 8px;
+        letter-spacing:.04em;vertical-align:middle;
+      }
+
+      /* ---------- Forms ---------- */
+      .grid{display:grid;grid-template-columns:1fr;gap:12px}
+      @media(min-width:680px){.grid{grid-template-columns:1fr 1fr}.grid .full{grid-column:1/-1}}
+      label.field{display:block;font-size:13px;font-weight:600;letter-spacing:.01em}
+      label.field span{display:block;margin-bottom:5px}
+      input[type="text"],input[type="date"],select,textarea{
+        width:100%;font:inherit;font-size:15px;color:var(--ink);
+        background:var(--surface);border:1px solid var(--line);border-radius:10px;
+        padding:9px 12px;
+      }
+      textarea{font-family:var(--mono);font-size:13px;line-height:1.5;min-height:150px;resize:vertical}
+      input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+      .btn{
+        appearance:none;border:1px solid var(--accent);background:var(--accent);color:#fff;
+        font:inherit;font-weight:700;font-size:15px;border-radius:10px;
+        padding:9px 18px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;justify-content:center;
+      }
+      .btn:hover{background:var(--accent-strong)}
+      .btn.ghost{background:transparent;color:var(--accent-strong)}
+      .btn.ghost:hover{background:var(--accent-soft)}
+      .btn.plain{background:var(--surface);color:var(--ink);border-color:var(--line)}
+      .btn.plain:hover{border-color:var(--accent);color:var(--accent-strong)}
+      .btn.small{min-height:36px;padding:5px 12px;font-size:13.5px;border-radius:8px}
+      .btn.danger{background:transparent;border-color:var(--line);color:var(--bad)}
+      .btn.danger:hover{background:var(--bad-soft);border-color:var(--bad)}
+      .btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+      .fileline{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+      input[type="file"]{font-size:14px;color:var(--muted);max-width:100%}
+
+      /* ---------- Inventory list ---------- */
+      .vendor{
+        border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px;
+        background:var(--surface);
+      }
+      .vendor .vtop{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+      .vendor .vname{font-weight:700;font-size:16px}
+      .vendor .vmeta{font-size:13.5px;color:var(--muted);margin-top:4px}
+      .vendor .vmeta b{color:var(--ink);font-weight:600}
+      .pill{
+        font-family:var(--mono);font-size:11.5px;font-weight:600;border-radius:999px;
+        padding:3px 10px;border:1px solid var(--line);background:var(--surface-2);color:var(--muted);
+      }
+      .pill.crit-high{background:var(--bad-soft);color:var(--bad);border-color:transparent}
+      .pill.crit-med{background:var(--warn-soft);color:var(--warn);border-color:transparent}
+      .pill.crit-low{background:var(--good-soft);color:var(--good);border-color:transparent}
+      .empty{
+        border:1.5px dashed var(--line);border-radius:12px;padding:20px;text-align:center;
+        color:var(--muted);font-size:14.5px;background:transparent;
+      }
+
+      /* ---------- Checker results ---------- */
+      .score-row{display:flex;flex-wrap:wrap;gap:18px;align-items:center}
+      .ring{flex:0 0 auto}
+      .ring .pct{font-family:var(--mono);font-weight:600}
+      .score-meta{min-width:220px;flex:1}
+      .score-meta .big{font-size:20px;font-weight:800;margin:0 0 2px}
+      .stats{display:flex;flex-wrap:wrap;gap:8px 22px;font-family:var(--mono);font-size:13px;color:var(--muted);margin-top:8px}
+      .stats b{color:var(--ink)}
+      .checkrow{
+        display:flex;gap:12px;padding:13px 0;border-top:1px solid var(--line);align-items:flex-start;
+      }
+      .checkrow:first-of-type{border-top:none}
+      .status{
+        flex:0 0 auto;font-family:var(--mono);font-size:11.5px;font-weight:600;
+        border-radius:999px;padding:4px 11px;margin-top:2px;min-width:74px;text-align:center;
+      }
+      .status.pass{background:var(--good-soft);color:var(--good)}
+      .status.part{background:var(--warn-soft);color:var(--warn)}
+      .status.fail{background:var(--bad-soft);color:var(--bad)}
+      .checkrow .ctitle{font-weight:700;font-size:15px}
+      .checkrow .cwhy{font-size:13.5px;color:var(--muted);margin:2px 0 0}
+      .checkrow .cfix{font-size:13.5px;margin:4px 0 0}
+      .checkrow .cfix b{color:var(--accent-strong)}
+      .checkrow .cfound{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:3px;word-break:break-all}
+
+      /* ---------- Checklist ---------- */
+      .phase{margin-bottom:20px}
+      .phase-head{display:flex;align-items:center;gap:10px;margin:0 0 8px}
+      .phase-head h3{margin:0;font-size:16.5px}
+      .phase-head .when{font-family:var(--mono);font-size:12px;color:var(--accent);font-weight:600}
+      .phase-bar{height:6px;background:var(--surface-2);border-radius:99px;overflow:hidden;margin:0 0 10px}
+      .phase-bar i{display:block;height:100%;background:var(--accent);width:0%;transition:width .25s ease}
+      ul.tasks{list-style:none;margin:0;padding:0}
+      ul.tasks li{border-top:1px solid var(--line)}
+      ul.tasks li:first-child{border-top:none}
+      label.task{
+        display:flex;gap:12px;align-items:flex-start;padding:11px 4px;cursor:pointer;min-height:44px;
+      }
+      label.task input{width:20px;height:20px;margin-top:2px;accent-color:var(--accent);flex:0 0 auto}
+      label.task .t{font-size:15px}
+      label.task .d{display:block;font-size:13px;color:var(--muted);margin-top:1px}
+      label.task input:checked ~ .t{color:var(--muted)}
+      .progress-line{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+      .progress-line .bar{flex:1;height:8px;background:var(--surface-2);border-radius:99px;overflow:hidden}
+      .progress-line .bar i{display:block;height:100%;background:var(--accent);width:0%;transition:width .25s ease}
+      .progress-line .lbl{font-family:var(--mono);font-size:13px;font-weight:600;white-space:nowrap}
+
+      /* ---------- Contract ---------- */
+      .clause{border-top:1px solid var(--line);padding:14px 0}
+      .clause:first-of-type{border-top:none;padding-top:2px}
+      .clause .ctop{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;justify-content:space-between}
+      .clause .cname{font-weight:700;font-size:15.5px;max-width:56ch}
+      .clause .crisk{font-size:13.5px;color:var(--muted);margin:4px 0 0;max-width:70ch}
+      .clause .crisk b{color:var(--bad);font-weight:600}
+      .clause select{width:auto;min-width:150px;font-size:14px;padding:6px 10px}
+
+      /* ---------- Evidence ---------- */
+      .evrow{
+        display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;
+        border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;font-size:14px;
+      }
+      .evrow .ea{font-weight:700}
+      .evrow .em{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+      .evrow .sp{flex:1}
+
+      /* ---------- Summary ---------- */
+      .sumgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+      @media(min-width:680px){.sumgrid{grid-template-columns:repeat(4,1fr)}}
+      .sumcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+      .sumcard .k{font-size:12.5px;font-weight:600;color:var(--muted);letter-spacing:.03em;text-transform:uppercase}
+      .sumcard .v{font-size:27px;font-weight:800;font-family:var(--mono);margin:4px 0 2px}
+      .sumcard .s{font-size:13px;color:var(--muted)}
+      .sumcard.risk-high .v{color:var(--bad)}
+      .sumcard.risk-med .v{color:var(--warn)}
+      .sumcard.risk-low .v{color:var(--good)}
+      ul.gaps{margin:8px 0 0;padding-left:20px}
+      ul.gaps li{margin:5px 0;font-size:15px}
+      ul.gaps li::marker{color:var(--bad)}
+
+      /* ---------- Report ---------- */
+      #reportPreview{
+        background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+        padding:22px;font-size:14.5px;
+      }
+      #reportPreview h3{font-size:19px;margin:0 0 2px}
+      #reportPreview h4{font-size:15.5px;margin:20px 0 6px;border-bottom:1px solid var(--line);padding-bottom:4px}
+      #reportPreview table{border-collapse:collapse;width:100%;font-size:13.5px;margin:6px 0}
+      #reportPreview th,#reportPreview td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+      #reportPreview th{background:var(--surface-2);font-weight:700}
+      #reportPreview ul{margin:4px 0;padding-left:20px}
+      #reportPreview .rmeta{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+      .disclaimer{
+        margin-top:26px;border:1px solid var(--line);background:var(--surface-2);
+        border-radius:var(--radius);padding:16px 18px;font-size:13.5px;color:var(--muted);
+      }
+      .disclaimer b{color:var(--ink)}
+      footer{margin-top:22px;font-size:13px;color:var(--muted);text-align:center}
+
+      @media print{
+        nav.toc,.hero .badges,.no-print{display:none !important}
+        body{background:#fff}
+        section{display:none}
+        section#report{display:block;padding-top:0}
+        #reportPreview{border:none;padding:0}
+      }
+      @media (prefers-reduced-motion: reduce){
+        html{scroll-behavior:auto}
+        .phase-bar i,.progress-line .bar i{transition:none}
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <!-- ================= HERO ================= -->
+      <header class="hero">
+        <h1>Leave your AI vendor without losing your data.</h1>
+        <p class="lede">
+          A working kit for small companies: inventory what you depend on, test whether a vendor
+          export is actually complete, follow a step-by-step exit, revoke access, and collect
+          deletion evidence — ending in a report you can hand to your team.
+          <strong>Everything runs in this browser tab. Nothing is uploaded, stored on a server, or sent anywhere.</strong>
+        </p>
+        <div class="badges">
+          <span class="badge">100% LOCAL — NO ACCOUNT</span>
+          <span class="badge">WORKS OFFLINE ONCE LOADED</span>
+          <span class="badge neutral">OPERATIONAL GUIDANCE — NOT LEGAL ADVICE</span>
+        </div>
+      </header>
+
+      <nav class="toc" aria-label="Kit sections">
+        <ul>
+          <li><a href="#inventory"><span class="n">01</span>Inventory</a></li>
+          <li><a href="#checker"><span class="n">02</span>Export checker</a></li>
+          <li><a href="#checklist"><span class="n">03</span>Exit checklist</a></li>
+          <li><a href="#contract"><span class="n">04</span>Contract clauses</a></li>
+          <li><a href="#revoke"><span class="n">05</span>Revoke &amp; delete</a></li>
+          <li><a href="#summary"><span class="n">06</span>Risk summary</a></li>
+          <li><a href="#report"><span class="n">07</span>Exit report</a></li>
+        </ul>
+      </nav>
+
+      <!-- ================= 1. INVENTORY ================= -->
+      <section id="inventory">
+        <div class="sec-head"><span class="num">01</span><h2>Vendor &amp; process inventory</h2></div>
+        <p class="sec-sub">You cannot exit what you have not listed. Add every AI tool, model API, plug-in and
+          AI feature inside other software — plus the business process that would break if it disappeared tomorrow.</p>
+
+        <div class="card">
+          <h3>Add a vendor or process</h3>
+          <form id="vendorForm">
+            <div class="grid">
+              <label class="field"><span>Vendor / tool name *</span>
+                <input type="text" id="vName" required placeholder="e.g. SupportChat AI" /></label>
+              <label class="field"><span>Category</span>
+                <select id="vCategory">
+                  <option>Chatbot / support</option>
+                  <option>Model API (LLM)</option>
+                  <option>Writing / marketing</option>
+                  <option>Code assistant</option>
+                  <option>Image / media</option>
+                  <option>Voice / transcription</option>
+                  <option>Search / RAG</option>
+                  <option>AI feature inside other software</option>
+                  <option>Other</option>
+                </select></label>
+              <label class="field"><span>Internal owner</span>
+                <input type="text" id="vOwner" placeholder="e.g. Sara — Operations" /></label>
+              <label class="field"><span>Renewal / contract end</span>
+                <input type="date" id="vRenewal" /></label>
+              <label class="field"><span>How critical if it stops?</span>
+                <select id="vCritical">
+                  <option value="High">High — work stops</option>
+                  <option value="Medium" selected>Medium — painful workaround</option>
+                  <option value="Low">Low — easy to replace</option>
+                </select></label>
+              <label class="field"><span>Exit plan today?</span>
+                <select id="vPlan">
+                  <option value="None">None</option>
+                  <option value="Partial">Partial — export tested once</option>
+                  <option value="Ready">Ready — export tested &amp; rebuild rehearsed</option>
+                </select></label>
+              <label class="field full"><span>Data it holds (one line)</span>
+                <input type="text" id="vData" placeholder="e.g. 14k support conversations, help-centre articles, agent macros" /></label>
+            </div>
+            <div class="btnrow">
+              <button class="btn" type="submit">Add to inventory</button>
+              <button class="btn plain" type="button" id="loadSampleVendors">Load sample inventory <span class="sample-tag">SAMPLE</span></button>
+              <button class="btn ghost" type="button" id="clearVendors">Clear all</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="vendorList"></div>
+      </section>
+
+      <!-- ================= 2. CHECKER ================= -->
+      <section id="checker">
+        <div class="sec-head"><span class="num">02</span><h2>Export-completeness checker</h2></div>
+        <p class="sec-sub">Request a full export from your vendor, then paste it here (CSV or JSON) or pick the file —
+          it is read on this device only and never leaves the tab. The checker looks for the eight things exports
+          most often quietly omit: stable IDs, timestamps, relationships, attachments, audit history, permissions,
+          templates/settings, and a data dictionary.</p>
+
+        <div class="card">
+          <h3>Export data</h3>
+          <p class="hint">Paste CSV or JSON below, or choose the export file. Large exports: paste the first
+            200–500 rows — the structural checks only need the headers and a sample of rows.</p>
+          <textarea id="exportInput" spellcheck="false" placeholder="Paste CSV or JSON export here…"></textarea>
+          <div class="fileline">
+            <input type="file" id="exportFile" accept=".csv,.json,.txt,text/csv,application/json" />
+            <span class="hint" style="margin:0">Read locally in your browser — not uploaded.</span>
+          </div>
+          <div class="btnrow">
+            <button class="btn" type="button" id="runCheck">Check this export</button>
+            <button class="btn plain" type="button" id="sampleGood">Sample: fairly complete export <span class="sample-tag">SAMPLE</span></button>
+            <button class="btn plain" type="button" id="sampleBad">Sample: typical incomplete export <span class="sample-tag">SAMPLE</span></button>
+            <button class="btn ghost" type="button" id="clearCheck">Clear</button>
+          </div>
+          <p class="hint" id="checkError" style="color:var(--bad);font-weight:600"></p>
+        </div>
+
+        <div class="card" id="checkResults" hidden>
+          <div class="score-row">
+            <svg class="ring" width="104" height="104" viewBox="0 0 104 104" role="img" aria-label="Export completeness score">
+              <circle cx="52" cy="52" r="44" fill="none" stroke="var(--surface-2)" stroke-width="10"/>
+              <circle id="ringArc" cx="52" cy="52" r="44" fill="none" stroke="var(--accent)" stroke-width="10"
+                stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="276.5"
+                transform="rotate(-90 52 52)"/>
+              <text id="ringPct" class="pct" x="52" y="58" text-anchor="middle" font-size="21" fill="var(--ink)">0%</text>
+            </svg>
+            <div class="score-meta">
+              <p class="big" id="scoreTitle">—</p>
+              <p class="hint" id="scoreSub" style="margin:0"></p>
+              <div class="stats" id="scoreStats"></div>
+            </div>
+          </div>
+          <div id="checkRows" style="margin-top:10px"></div>
+          <div id="rowIssues"></div>
+        </div>
+      </section>
+
+      <!-- ================= 3. CHECKLIST ================= -->
+      <section id="checklist">
+        <div class="sec-head"><span class="num">03</span><h2>Guided exit checklist</h2></div>
+        <p class="sec-sub">Six phases, in order. Do not revoke access before the export is verified, and do not
+          cancel billing before deletion is confirmed in writing. Progress is kept only in this tab session —
+          download the report at the end to keep it.</p>
+        <div class="card">
+          <div class="progress-line">
+            <span class="lbl" id="checklistPct">0 of 0 done</span>
+            <div class="bar"><i id="checklistBar"></i></div>
+          </div>
+          <div id="phases"></div>
+        </div>
+      </section>
+
+      <!-- ================= 4. CONTRACT ================= -->
+      <section id="contract">
+        <div class="sec-head"><span class="num">04</span><h2>Contract-clause checklist</h2></div>
+        <p class="sec-sub">Check your current contract, order form and the vendor's DPA for each clause below.
+          Mark what you actually find — “Missing” items become the questions you send the vendor
+          <em>before</em> you give notice, while you still have leverage. This is a practical reading guide,
+          not legal advice; for a binding reading, use your own lawyer.</p>
+        <div class="card" id="clauseList"></div>
+      </section>
+
+      <!-- ================= 5. REVOKE & DELETE ================= -->
+      <section id="revoke">
+        <div class="sec-head"><span class="num">05</span><h2>Access revocation &amp; deletion evidence</h2></div>
+        <p class="sec-sub">Leaving is not finished when you stop paying. Work through the revocation steps, send the
+          deletion request, and log every piece of evidence you receive. If a dispute comes later,
+          this log is your proof.</p>
+
+        <div class="card">
+          <h3>Revocation steps — in this order</h3>
+          <ul class="tasks" id="revokeSteps"></ul>
+        </div>
+
+        <div class="card">
+          <h3>Deletion request — copy, adapt, send</h3>
+          <p class="hint">Send from a company email address and keep the reply. Replace the bracketed parts.</p>
+          <textarea id="deletionLetter" spellcheck="false" style="min-height:190px">Subject: Data export confirmation, access termination and deletion request — [Company name] / Account [account ID]
+
+Hello [Vendor] team,
+
+We are ending our use of [Product] effective [date]. Please confirm in writing:
+
+1. That the export delivered to us on [date] is complete, including attachments, audit history and configuration.
+2. That all API keys, integrations and sub-processor access connected to our account have been terminated.
+3. That all of our data — production data, backups, logs, embeddings/vector stores and fine-tuning data — will be deleted, and the date by which backup copies will be purged.
+4. That our data was not used to train models, or, if it was, how that is handled under our agreement.
+5. A written certificate or confirmation of deletion once complete.
+
+Please reply to this email. Thank you.</textarea>
+          <div class="btnrow">
+            <button class="btn plain" type="button" id="copyLetter">Copy this letter</button>
+            <span class="hint" id="copyMsg" style="margin:0"></span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Evidence log</h3>
+          <p class="hint">One entry per proof item: the deletion certificate, the “keys revoked” email, the final
+            invoice, screenshots of the emptied admin console.</p>
+          <form id="evidenceForm">
+            <div class="grid">
+              <label class="field"><span>What was done / received *</span>
+                <input type="text" id="eAction" required placeholder="e.g. Received certificate of deletion" /></label>
+              <label class="field"><span>Date</span>
+                <input type="date" id="eDate" /></label>
+              <label class="field"><span>Evidence type</span>
+                <select id="eType">
+                  <option>Written confirmation (email)</option>
+                  <option>Certificate of deletion</option>
+                  <option>Screenshot</option>
+                  <option>Log / key-revocation export</option>
+                  <option>Support ticket</option>
+                  <option>Final invoice</option>
+                  <option>Other</option>
+                </select></label>
+              <label class="field"><span>Reference / where it is filed</span>
+                <input type="text" id="eRef" placeholder="e.g. Ticket #4821, Drive › Legal › Exits" /></label>
+            </div>
+            <div class="btnrow"><button class="btn" type="submit">Add evidence</button></div>
+          </form>
+          <div id="evidenceList" style="margin-top:14px"></div>
+        </div>
+      </section>
+
+      <!-- ================= 6. SUMMARY ================= -->
+      <section id="summary">
+        <div class="sec-head"><span class="num">06</span><h2>Risk &amp; gap summary</h2></div>
+        <p class="sec-sub">Live roll-up of everything above. It updates as you add vendors, run the checker,
+          tick the checklist and mark contract clauses.</p>
+        <div class="sumgrid">
+          <div class="sumcard" id="sumExport"><div class="k">Export readiness</div><div class="v">—</div><div class="s">Run the checker in step 02</div></div>
+          <div class="sumcard" id="sumChecklist"><div class="k">Exit checklist</div><div class="v">0%</div><div class="s">0 of 0 steps done</div></div>
+          <div class="sumcard" id="sumContract"><div class="k">Contract gaps</div><div class="v">0</div><div class="s">clauses marked “Missing”</div></div>
+          <div class="sumcard" id="sumVendors"><div class="k">Critical vendors, no plan</div><div class="v">0</div><div class="s">High criticality with exit plan “None”</div></div>
+        </div>
+        <div class="card" style="margin-top:16px">
+          <h3>Top gaps to close first</h3>
+          <ul class="gaps" id="gapList"></ul>
+        </div>
+      </section>
+
+      <!-- ================= 7. REPORT ================= -->
+      <section id="report">
+        <div class="sec-head"><span class="num">07</span><h2>Exit report</h2></div>
+        <p class="sec-sub">A single document built from your inventory, checker results, checklist, contract gaps
+          and evidence log. Download it as Markdown or copy the text. The preview below is print-clean:
+          printing this page from your browser prints only the report. Generating it sends nothing anywhere.</p>
+        <div class="btnrow no-print" style="margin:0 0 16px">
+          <button class="btn" type="button" id="refreshReport">Build report from current state</button>
+          <button class="btn plain" type="button" id="downloadReport">Download report (.md)</button>
+          <button class="btn ghost" type="button" id="copyReport">Copy report text</button>
+          <span class="hint" id="reportMsg" style="margin:0"></span>
+        </div>
+        <div id="reportPreview">
+          <p class="hint" style="margin:0">Press “Build report” — the report will appear here, filled with everything you entered above.</p>
+        </div>
+
+        <div class="disclaimer">
+          <b>Scope &amp; limits.</b> This kit is operational guidance for planning and evidencing an AI-vendor exit.
+          It is <b>not legal advice</b> and does not guarantee regulatory compliance — contracts, data-protection
+          duties and retention rules differ by country and sector, so confirm the legal points with your own adviser.
+          The checker inspects the structure of the export you paste; it cannot see data the vendor never gave you,
+          which is exactly why the contract and deletion-evidence steps exist. All work happens locally in your
+          browser; closing the tab discards everything that is not in a downloaded report.
+        </div>
+        <footer>AI Vendor Exit Kit — a local working tool. No account, no upload, no tracking.</footer>
+      </section>
+
+    </div>
+
+    <script>
+    (function(){
+      "use strict";
+      var $ = function(id){ return document.getElementById(id); };
+
+      /* ================= STATE (in-memory only) ================= */
+      var state = {
+        vendors: [],
+        checker: null,       // {score, checks:[], stats:{}, issues:[]}
+        evidence: []
+      };
+
+      /* ================= 1. INVENTORY ================= */
+      function esc(s){
+        return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+          return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+        });
+      }
+      function critClass(c){ return c === "High" ? "crit-high" : (c === "Medium" ? "crit-med" : "crit-low"); }
+
+      function renderVendors(){
+        var box = $("vendorList");
+        if (!state.vendors.length){
+          box.innerHTML = '<div class="empty">No vendors yet. Add your first AI tool above — or load the labelled sample inventory to see how it works.</div>';
+          refreshSummary(); return;
+        }
+        box.innerHTML = state.vendors.map(function(v, i){
+          var meta = [];
+          meta.push("<b>Owner:</b> " + esc(v.owner || "—"));
+          if (v.renewal) meta.push("<b>Renews / ends:</b> " + esc(v.renewal));
+          meta.push("<b>Exit plan:</b> " + esc(v.plan));
+          if (v.data) meta.push("<b>Holds:</b> " + esc(v.data));
+          return '<div class="vendor">' +
+            '<div class="vtop"><span class="vname">' + esc(v.name) + '</span>' +
+            '<span><span class="pill">' + esc(v.category) + '</span> ' +
+            '<span class="pill ' + critClass(v.critical) + '">' + esc(v.critical) + ' criticality</span> ' +
+            '<button class="btn small danger" type="button" data-del-vendor="' + i + '">Remove</button></span></div>' +
+            '<div class="vmeta">' + meta.join(" &nbsp;·&nbsp; ") + '</div></div>';
+        }).join("");
+        var btns = box.querySelectorAll("[data-del-vendor]");
+        for (var j = 0; j < btns.length; j++){
+          btns[j].addEventListener("click", function(){
+            state.vendors.splice(parseInt(this.getAttribute("data-del-vendor"), 10), 1);
+            renderVendors();
+          });
+        }
+        refreshSummary();
+      }
+
+      $("vendorForm").addEventListener("submit", function(e){
+        e.preventDefault();
+        state.vendors.push({
+          name: $("vName").value.trim(),
+          category: $("vCategory").value,
+          owner: $("vOwner").value.trim(),
+          renewal: $("vRenewal").value,
+          critical: $("vCritical").value,
+          plan: $("vPlan").value,
+          data: $("vData").value.trim()
+        });
+        $("vName").value = ""; $("vOwner").value = ""; $("vData").value = ""; $("vRenewal").value = "";
+        renderVendors();
+      });
+
+      $("loadSampleVendors").addEventListener("click", function(){
+        state.vendors = [
+          { name: "SAMPLE — SupportChat AI", category: "Chatbot / support", owner: "Sara — Operations",
+            renewal: "2027-03-01", critical: "High", plan: "None",
+            data: "14,200 support conversations, 380 help-centre articles, agent macros and CSAT scores" },
+          { name: "SAMPLE — TextForge (model API)", category: "Model API (LLM)", owner: "Dev team",
+            renewal: "2026-12-15", critical: "Medium", plan: "Partial",
+            data: "Prompt templates, fine-tuned model v3, usage logs, customer inputs sent via API" }
+        ];
+        renderVendors();
+      });
+      $("clearVendors").addEventListener("click", function(){ state.vendors = []; renderVendors(); });
+
+      /* ================= 2. EXPORT CHECKER ================= */
+      function parseCSV(text){
+        var rows = [], row = [], field = "", inQ = false, i, c;
+        text = text.replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+        for (i = 0; i < text.length; i++){
+          c = text[i];
+          if (inQ){
+            if (c === '"'){
+              if (text[i + 1] === '"'){ field += '"'; i++; } else { inQ = false; }
+            } else { field += c; }
+          } else if (c === '"'){ inQ = true; }
+          else if (c === ","){ row.push(field); field = ""; }
+          else if (c === "\n"){ row.push(field); rows.push(row); row = []; field = ""; }
+          else { field += c; }
+        }
+        if (field.length || row.length){ row.push(field); rows.push(row); }
+        rows = rows.filter(function(r){ return r.join("").trim() !== ""; });
+        if (rows.length < 2) return { headers: rows.length ? rows[0] : [], records: [] };
+        var headers = rows[0].map(function(h){ return h.trim(); });
+        var records = rows.slice(1).map(function(r){
+          var o = {};
+          headers.forEach(function(h, idx){ o[h] = r[idx] !== undefined ? r[idx] : ""; });
+          return o;
+        });
+        return { headers: headers, records: records };
+      }
+
+      function parseExport(text){
+        text = text.trim();
+        if (!text) throw new Error("Nothing to check — paste an export or load a sample first.");
+        if (text[0] === "{" || text[0] === "["){
+          var data;
+          try { data = JSON.parse(text); }
+          catch (e) { throw new Error("That looks like JSON but does not parse: " + e.message); }
+          var arr = null;
+          if (Array.isArray(data)) arr = data;
+          else {
+            var keys = ["records", "data", "items", "export", "rows", "results"];
+            for (var k = 0; k < keys.length; k++){ if (Array.isArray(data[keys[k]])){ arr = data[keys[k]]; break; } }
+            if (!arr) arr = [data];
+          }
+          if (!arr.length || typeof arr[0] !== "object") throw new Error("JSON parsed, but no records (objects) were found.");
+          var hset = {}, headers = [];
+          arr.forEach(function(rec){ Object.keys(rec).forEach(function(key){ if (!hset[key]){ hset[key] = 1; headers.push(key); } }); });
+          return { headers: headers, records: arr, format: "JSON" };
+        }
+        var csv = parseCSV(text);
+        if (!csv.headers.length) throw new Error("Could not find a header row in that CSV.");
+        csv.format = "CSV";
+        return csv;
+      }
+
+      var CHECK_DEFS = [
+        { key: "ids", label: "Stable record IDs",
+          test: function(h){ return h.filter(function(x){ return /(^|_)id$/i.test(x) || /uuid/i.test(x) || /guid/i.test(x); }); },
+          why: "IDs are how you match exported records to the originals, remove duplicates and rebuild links in the new system.",
+          fix: "Ask the vendor to include the internal record ID on every row — a spreadsheet of titles without IDs cannot be reconciled." },
+        { key: "timestamps", label: "Created / updated timestamps",
+          test: function(h){ return h.filter(function(x){ return /created|updated|timestamp|_at$|datetime/i.test(x); }); },
+          why: "Without timestamps you cannot order history, prove when something existed, or migrate only what changed.",
+          fix: "Request created_at and updated_at (with timezone) for every record, not just a single export date." },
+        { key: "relationships", label: "Relationships between records",
+          test: function(h){ return h.filter(function(x){ return (/_id$/i.test(x) && x.toLowerCase() !== "id") || /parent|related|thread|conversation|linked|ref_/i.test(x) || /_ref$/i.test(x); }); },
+          why: "Foreign keys (conversation_id, author_id, parent_id…) are what turn flat rows back into conversations, threads and projects.",
+          fix: "Ask for the linking fields, not only the content fields — e.g. which messages belong to which conversation." },
+        { key: "attachments", label: "Attachments & files",
+          test: function(h){ return h.filter(function(x){ return /attach|file|media|image|document/i.test(x); }); },
+          why: "Exports routinely include the message text but drop the files attached to it — screenshots, PDFs, voice notes.",
+          fix: "Request attachments as separate files plus a column mapping each file to its record ID. Then count files on both sides." },
+        { key: "audit", label: "Audit history",
+          test: function(h){ return h.filter(function(x){ return /audit|history|log|version|changed_by|modified_by|actor/i.test(x); }); },
+          why: "Who changed what, and when, is your evidence trail — for disputes, quality reviews and regulated data.",
+          fix: "Ask for the audit/activity log as its own export; it is almost never part of the main data export." },
+        { key: "permissions", label: "Permissions & ownership",
+          test: function(h){ return h.filter(function(x){ return /permission|role|access|visib|acl|sharing|owner/i.test(x); }); },
+          why: "If roles and visibility are missing, the rebuilt system either exposes private data or locks everyone out.",
+          fix: "Export the user list with roles, and per-record owner / visibility fields, before accounts are closed." },
+        { key: "templates", label: "Templates, prompts & settings",
+          test: function(h){ return h.filter(function(x){ return /template|setting|config|prompt|workflow|instruction|macro/i.test(x); }); },
+          why: "The behaviour you paid to build — prompts, macros, workflows, bot settings — usually lives outside the data export entirely.",
+          fix: "Export configuration separately: templates, system prompts, automation rules and integration settings." },
+        { key: "dictionary", label: "Data dictionary",
+          test: function(h){ return h.filter(function(x){ return /description|definition|schema|dictionary|field_type|data_type/i.test(x); }); },
+          why: "A dictionary explains what each field means and which values are allowed. Without it, the new team guesses — and guesses wrong.",
+          fix: "Ask the vendor for field definitions and allowed values (status codes, enums) in writing, even as a simple document." }
+      ];
+
+      function runChecker(){
+        $("checkError").textContent = "";
+        var parsed;
+        try { parsed = parseExport($("exportInput").value); }
+        catch (e){ $("checkError").textContent = e.message; $("checkResults").hidden = true; return; }
+
+        var headers = parsed.headers, records = parsed.records;
+        var checks = CHECK_DEFS.map(function(def){
+          var found = def.test(headers);
+          return { key: def.key, label: def.label, why: def.why, fix: def.fix,
+                   status: found.length ? "pass" : "fail", found: found };
+        });
+
+        /* Row-level issues */
+        var issues = [];
+        var idHeader = headers.filter(function(x){ return /(^|_)id$/i.test(x) || /uuid/i.test(x); })[0];
+        var tsHeader = headers.filter(function(x){ return /created/i.test(x); })[0] ||
+                       headers.filter(function(x){ return /timestamp|_at$/i.test(x); })[0];
+        var stats = { records: records.length, fields: headers.length, format: parsed.format };
+        if (idHeader && records.length){
+          var seen = {}, dups = 0, missing = 0;
+          records.forEach(function(r){
+            var v = r[idHeader];
+            if (v === "" || v === null || v === undefined) missing++;
+            else if (seen[v]) dups++;
+            else seen[v] = 1;
+          });
+          stats.missingIds = missing; stats.dupIds = dups;
+          if (missing) issues.push(missing + " of " + records.length + " records have an empty " + idHeader + " — they cannot be matched or deduplicated.");
+          if (dups) issues.push(dups + " duplicate value(s) in " + idHeader + " — IDs are supposed to be unique; ask the vendor why.");
+          /* partial credit: IDs exist but are broken */
+          if ((missing / records.length) > 0.05){
+            checks.forEach(function(c){ if (c.key === "ids") c.status = "part"; });
+          }
+        }
+        if (tsHeader && records.length){
+          var mt = 0;
+          records.forEach(function(r){ if (r[tsHeader] === "" || r[tsHeader] == null) mt++; });
+          stats.missingTs = mt;
+          if (mt) issues.push(mt + " records are missing " + tsHeader + " — their place in the timeline is lost.");
+        }
+        headers.forEach(function(h){
+          if (!records.length) return;
+          var allEmpty = records.every(function(r){ return r[h] === "" || r[h] === null || r[h] === undefined; });
+          if (allEmpty) issues.push("Column “" + h + "” is empty in every row — the field was exported in name only.");
+        });
+        if (records.length && records.length < 5) issues.push("Only " + records.length + " record(s) in this sample — run the full export before drawing conclusions.");
+
+        var passed = checks.filter(function(c){ return c.status === "pass"; }).length;
+        var partial = checks.filter(function(c){ return c.status === "part"; }).length;
+        var score = Math.round(((passed + partial * 0.5) / checks.length) * 100);
+
+        state.checker = { score: score, checks: checks, stats: stats, issues: issues, format: parsed.format };
+
+        /* Render */
+        $("checkResults").hidden = false;
+        var arc = $("ringArc"), CIRC = 276.5;
+        arc.style.strokeDashoffset = String(CIRC - (CIRC * score / 100));
+        arc.style.stroke = score >= 80 ? "var(--good)" : (score >= 50 ? "var(--warn)" : "var(--bad)");
+        $("ringPct").textContent = score + "%";
+        $("scoreTitle").textContent =
+          score >= 80 ? "Mostly complete — verify the details below" :
+          score >= 50 ? "Partial export — real gaps to close" :
+          "High-risk export — do not cancel yet";
+        $("scoreSub").textContent =
+          score >= 80 ? "The structure looks migratable. Still confirm attachments and deletion in writing (steps 04–05)." :
+          score >= 50 ? "You could rebuild from this, but with manual work and some permanent losses. Close the failed items first." :
+          "Leaving on this export would lose records, history or configuration. Send the vendor the fix list below before giving notice.";
+        $("scoreStats").innerHTML =
+          "<span>Format <b>" + esc(stats.format) + "</b></span>" +
+          "<span>Records <b>" + stats.records + "</b></span>" +
+          "<span>Fields <b>" + stats.fields + "</b></span>" +
+          "<span>Categories passed <b>" + passed + " / " + checks.length + "</b></span>";
+
+        $("checkRows").innerHTML = checks.map(function(c){
+          return '<div class="checkrow"><span class="status ' + c.status + '">' +
+            (c.status === "pass" ? "FOUND" : (c.status === "part" ? "PARTIAL" : "MISSING")) + '</span>' +
+            '<div><div class="ctitle">' + esc(c.label) + '</div>' +
+            '<p class="cwhy">' + esc(c.why) + '</p>' +
+            (c.status === "pass"
+              ? '<div class="cfound">Found: ' + esc(c.found.join(", ")) + '</div>'
+              : '<p class="cfix"><b>Ask for:</b> ' + esc(c.fix) + '</p>') +
+            '</div></div>';
+        }).join("");
+
+        $("rowIssues").innerHTML = issues.length
+          ? '<h3 style="margin-top:18px">Row-level problems</h3><ul class="gaps">' +
+            issues.map(function(t){ return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>"
+          : '<p class="hint" style="margin-top:14px">No row-level problems found in the rows provided.</p>';
+
+        refreshSummary();
+      }
+      $("runCheck").addEventListener("click", runChecker);
+      $("clearCheck").addEventListener("click", function(){
+        $("exportInput").value = ""; $("checkResults").hidden = true;
+        $("checkError").textContent = ""; state.checker = null; refreshSummary();
+      });
+      $("exportFile").addEventListener("change", function(){
+        var f = this.files && this.files[0];
+        if (!f) return;
+        var reader = new FileReader();
+        reader.onload = function(){ $("exportInput").value = String(reader.result || "").slice(0, 400000); runChecker(); };
+        reader.readAsText(f);
+      });
+
+      var SAMPLE_GOOD = [
+        "id,created_at,updated_at,conversation_id,author_id,author_role,visibility,attachment_url,audit_action,changed_by,template_name,settings_json,field_description",
+        "1001,2026-09-02T09:14:00Z,2026-09-02T10:01:00Z,C-881,U-12,agent,internal,https://files.example.com/a/1001.png,created,U-12,Refund macro,\"{\"\"tone\"\":\"\"formal\"\"}\",Unique record ID",
+        "1002,2026-09-03T11:40:00Z,2026-09-03T11:40:00Z,C-882,U-34,customer,public,,message_sent,U-34,,\"{\"\"tone\"\":\"\"formal\"\"}\",Unique record ID",
+        "1003,2026-09-04T08:05:00Z,2026-09-05T09:22:00Z,C-881,U-12,agent,internal,https://files.example.com/a/1003.pdf,status_changed,U-09,Refund macro,\"{\"\"tone\"\":\"\"formal\"\"}\",Unique record ID",
+        "1004,2026-09-06T15:31:00Z,2026-09-06T15:31:00Z,C-883,U-51,customer,public,,created,U-51,,\"{\"\"tone\"\":\"\"formal\"\"}\",Unique record ID"
+      ].join("\n");
+      var SAMPLE_BAD = [
+        "title,body,status",
+        "Cannot log in,I forgot my password and the reset email never arrives,open",
+        "Invoice wrong,We were charged twice in September,pending",
+        "Feature request,Please add dark mode to the dashboard,closed",
+        "Refund,Order 5521 arrived damaged and I want a refund,open"
+      ].join("\n");
+      $("sampleGood").addEventListener("click", function(){ $("exportInput").value = SAMPLE_GOOD; runChecker(); });
+      $("sampleBad").addEventListener("click", function(){ $("exportInput").value = SAMPLE_BAD; runChecker(); });
+
+      /* ================= 3. EXIT CHECKLIST ================= */
+      var PHASES = [
+        { name: "Prepare", when: "4+ weeks before", items: [
+          ["Complete the vendor inventory (step 01)", "Every AI tool, API and AI feature inside other software is listed with an owner."],
+          ["Name one exit owner", "A single person accountable for the exit end-to-end — not a committee."],
+          ["Check notice period and renewal date", "From the contract checklist (step 04). Missing the window can auto-renew you for a year."],
+          ["Freeze new integrations", "No new workflows, seats or data flows into the vendor from today."],
+          ["Decide the replacement or the manual fallback", "Know what day-one work looks like without this vendor, even if it is slower."] ] },
+        { name: "Export", when: "2–4 weeks before", items: [
+          ["Request the full export in writing", "Ask for data, attachments, audit log and configuration as separate deliverables — in CSV/JSON, not only PDF."],
+          ["Request the data dictionary", "Field definitions and allowed values, in writing."],
+          ["Export attachments as files", "And verify the file count matches the export's attachment references."],
+          ["Export users, roles and permissions", "Before accounts are deactivated and this becomes impossible."],
+          ["Store the export in two places you control", "Not in the vendor's own drive or workspace."] ] },
+        { name: "Verify & rebuild", when: "1–2 weeks before", items: [
+          ["Run the export through the checker (step 02)", "Close every MISSING category with the vendor while the contract is still active."],
+          ["Test-import into the replacement", "A trial import that surfaces broken links and missing fields — before the real cut-over."],
+          ["Rebuild templates, prompts and workflows", "Recreate the behaviour, not just the data. Test with real past cases."],
+          ["Re-map permissions", "Private stays private in the new system; test with a non-admin account."],
+          ["Run both systems in parallel briefly, if possible", "Even a few days of overlap catches what the export missed."] ] },
+        { name: "Revoke access", when: "Cut-over day", items: [
+          ["Work through the revocation steps (step 05)", "SSO, API keys, webhooks, integrations, vendor-side users."],
+          ["Rotate any shared secrets", "Any key or password the vendor's systems ever touched."],
+          ["Remove the vendor from your SSO / identity provider", "So a stale account cannot be reactivated later."] ] },
+        { name: "Confirm deletion", when: "After cut-over", items: [
+          ["Send the written deletion request (step 05)", "Use the letter template; send it from a company email address."],
+          ["Get the deletion confirmation or certificate", "Log it in the evidence log with its reference."],
+          ["Confirm the backup purge date", "Deletion is not complete until backups age out — get that date in writing."],
+          ["Ask about derived data", "Embeddings, vector stores, fine-tunes and analytics copies — named explicitly."] ] },
+        { name: "Close out", when: "Final week", items: [
+          ["Cancel billing and confirm the final invoice", "Check for auto-renewal and unused-seat charges."],
+          ["File the exit report (step 07)", "With the evidence log, in a place your future team will find."],
+          ["Update the vendor register", "Mark the vendor as exited, with the date and where the data went."],
+          ["Write the three lessons learned", "What the export missed, what took longest, what the next contract must include."] ] }
+      ];
+
+      var phasesHtml = PHASES.map(function(p, pi){
+        var items = p.items.map(function(it, ii){
+          var id = "task-" + pi + "-" + ii;
+          return '<li><label class="task" for="' + id + '"><input type="checkbox" id="' + id + '" data-phase="' + pi + '" />' +
+            '<span class="t">' + esc(it[0]) + '<span class="d">' + esc(it[1]) + '</span></span></label></li>';
+        }).join("");
+        return '<div class="phase"><div class="phase-head"><span class="when">' + esc(p.when.toUpperCase()) + '</span>' +
+          '<h3>Phase ' + (pi + 1) + ' — ' + esc(p.name) + '</h3></div>' +
+          '<div class="phase-bar"><i id="phaseBar-' + pi + '"></i></div><ul class="tasks">' + items + '</ul></div>';
+      }).join("");
+      $("phases").innerHTML = phasesHtml;
+
+      function checklistState(){
+        var boxes = document.querySelectorAll("#phases input[type=checkbox]");
+        var done = 0;
+        boxes.forEach(function(b){ if (b.checked) done++; });
+        return { done: done, total: boxes.length };
+      }
+      function updateChecklistUI(){
+        var s = checklistState();
+        $("checklistPct").textContent = s.done + " of " + s.total + " done";
+        $("checklistBar").style.width = (s.total ? (s.done / s.total * 100) : 0) + "%";
+        PHASES.forEach(function(p, pi){
+          var boxes = document.querySelectorAll('#phases input[data-phase="' + pi + '"]');
+          var d = 0; boxes.forEach(function(b){ if (b.checked) d++; });
+          $("phaseBar-" + pi).style.width = (boxes.length ? (d / boxes.length * 100) : 0) + "%";
+        });
+        refreshSummary();
+      }
+      document.querySelectorAll("#phases input[type=checkbox]").forEach(function(b){
+        b.addEventListener("change", updateChecklistUI);
+      });
+
+      /* ================= 4. CONTRACT CLAUSES ================= */
+      var CLAUSES = [
+        { name: "Full data export in open formats (CSV / JSON / standard APIs)", risk: "Without it, the vendor can legally hand you PDFs or a proprietary dump that no other tool can read." },
+        { name: "Export delivery timeframe (e.g. within 30 days of request)", risk: "No timeframe means the export can arrive after your contract — and your access — has ended." },
+        { name: "Data dictionary / schema documentation included", risk: "You receive fields nobody can interpret, and status codes nobody can decode." },
+        { name: "Deletion after termination, with written confirmation or certificate", risk: "Your data stays on their servers indefinitely, with no proof either way." },
+        { name: "Backup purge window defined (e.g. backups deleted within 90 days)", risk: "“Deleted” quietly excludes backups, logs and replicas — sometimes forever." },
+        { name: "Sub-processor list, with notice before it changes", risk: "Your data may sit with companies you never agreed to, and you would never know." },
+        { name: "Price-change notice period (e.g. 60–90 days before renewal)", risk: "A price rise lands at renewal with no time to run this exit." },
+        { name: "Model / API deprecation notice period", risk: "The model your prompts were tuned for can be switched off on short notice." },
+        { name: "Your data is not used to train models (or a clear opt-out)", risk: "Customer content can end up improving a product your competitors also use." },
+        { name: "Transition / exit assistance period after termination", risk: "Access ends the day the contract does — mid-migration, with questions unanswered." }
+      ];
+      var contractStatus = {}; // idx -> "Present" | "Missing" | "Unknown" | ""
+
+      $("clauseList").innerHTML = CLAUSES.map(function(c, i){
+        return '<div class="clause"><div class="ctop"><div class="cname">' + (i + 1) + ". " + esc(c.name) + '</div>' +
+          '<select data-clause="' + i + '" aria-label="Status for clause: ' + esc(c.name) + '">' +
+          '<option value="">Not checked yet</option><option value="Present">Present ✓</option>' +
+          '<option value="Missing">Missing ✗</option><option value="Unknown">Can\'t find it</option></select></div>' +
+          '<p class="crisk"><b>If missing:</b> ' + esc(c.risk) + '</p></div>';
+      }).join("");
+      document.querySelectorAll("[data-clause]").forEach(function(sel){
+        sel.addEventListener("change", function(){
+          contractStatus[parseInt(this.getAttribute("data-clause"), 10)] = this.value;
+          refreshSummary();
+        });
+      });
+
+      /* ================= 5. REVOKE & EVIDENCE ================= */
+      var REVOKE_STEPS = [
+        ["Remove the vendor from SSO / identity provider", "Disable the SAML/OIDC app and SCIM provisioning so accounts cannot reappear."],
+        ["Revoke all API keys and tokens", "In the vendor console and in your own secrets manager; then rotate anything shared."],
+        ["Delete webhooks and integrations", "Zapier/Make flows, Slack apps, CRM syncs, data pipelines pointing at the vendor."],
+        ["Remove vendor-side users and guests", "Their support or success staff sometimes hold accounts in your workspace."],
+        ["Check sub-processor and connected-app access", "OAuth grants in Google/Microsoft, connected analytics, backup tools."],
+        ["Confirm revocation in writing", "Ask the vendor to confirm termination of access — and log the reply below."]
+      ];
+      $("revokeSteps").innerHTML = REVOKE_STEPS.map(function(s, i){
+        var id = "rev-" + i;
+        return '<li><label class="task" for="' + id + '"><input type="checkbox" id="' + id + '" class="revoke-box" />' +
+          '<span class="t">' + esc(s[0]) + '<span class="d">' + esc(s[1]) + '</span></span></label></li>';
+      }).join("");
+      document.querySelectorAll(".revoke-box").forEach(function(b){ b.addEventListener("change", refreshSummary); });
+
+      $("copyLetter").addEventListener("click", function(){
+        var ta = $("deletionLetter");
+        function done(){ $("copyMsg").textContent = "Copied — paste it into your email."; }
+        if (navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(ta.value).then(done, function(){ ta.select(); document.execCommand("copy"); done(); });
+        } else { ta.select(); document.execCommand("copy"); done(); }
+      });
+
+      function renderEvidence(){
+        var box = $("evidenceList");
+        if (!state.evidence.length){
+          box.innerHTML = '<div class="empty">No evidence logged yet. Your first entry will usually be the vendor\'s export-delivery confirmation.</div>';
+          refreshSummary(); return;
+        }
+        box.innerHTML = state.evidence.map(function(e, i){
+          return '<div class="evrow"><span class="ea">' + esc(e.action) + '</span>' +
+            '<span class="em">' + esc(e.type) + (e.date ? " · " + esc(e.date) : "") + (e.ref ? " · " + esc(e.ref) : "") + '</span>' +
+            '<span class="sp"></span><button class="btn small danger" type="button" data-del-ev="' + i + '">Remove</button></div>';
+        }).join("");
+        box.querySelectorAll("[data-del-ev]").forEach(function(b){
+          b.addEventListener("click", function(){
+            state.evidence.splice(parseInt(this.getAttribute("data-del-ev"), 10), 1);
+            renderEvidence();
+          });
+        });
+        refreshSummary();
+      }
+      $("evidenceForm").addEventListener("submit", function(e){
+        e.preventDefault();
+        state.evidence.push({ action: $("eAction").value.trim(), date: $("eDate").value,
+          type: $("eType").value, ref: $("eRef").value.trim() });
+        $("eAction").value = ""; $("eRef").value = ""; $("eDate").value = "";
+        renderEvidence();
+      });
+
+      /* ================= 6. SUMMARY ================= */
+      function refreshSummary(){
+        /* Export */
+        var se = $("sumExport");
+        if (state.checker){
+          var sc = state.checker.score;
+          se.querySelector(".v").textContent = sc + "%";
+          se.querySelector(".s").textContent = state.checker.stats.records + " records · " +
+            state.checker.checks.filter(function(c){ return c.status !== "pass"; }).length + " categories to close";
+          se.className = "sumcard " + (sc >= 80 ? "risk-low" : (sc >= 50 ? "risk-med" : "risk-high"));
+        } else {
+          se.querySelector(".v").textContent = "—";
+          se.querySelector(".s").textContent = "Run the checker in step 02";
+          se.className = "sumcard";
+        }
+        /* Checklist */
+        var cs = checklistState();
+        var pct = cs.total ? Math.round(cs.done / cs.total * 100) : 0;
+        var sc2 = $("sumChecklist");
+        sc2.querySelector(".v").textContent = pct + "%";
+        sc2.querySelector(".s").textContent = cs.done + " of " + cs.total + " steps done";
+        /* Contract */
+        var missing = CLAUSES.filter(function(c, i){ return contractStatus[i] === "Missing"; });
+        var unchecked = CLAUSES.filter(function(c, i){ return !contractStatus[i]; });
+        var sc3 = $("sumContract");
+        sc3.querySelector(".v").textContent = missing.length;
+        sc3.querySelector(".s").textContent = unchecked.length ? unchecked.length + " clauses not checked yet" : "All clauses checked";
+        sc3.className = "sumcard " + (missing.length ? "risk-high" : "risk-low");
+        /* Vendors */
+        var critNoPlan = state.vendors.filter(function(v){ return v.critical === "High" && v.plan === "None"; });
+        var sc4 = $("sumVendors");
+        sc4.querySelector(".v").textContent = critNoPlan.length;
+        sc4.className = "sumcard " + (critNoPlan.length ? "risk-high" : "risk-low");
+
+        /* Top gaps */
+        var gaps = [];
+        if (!state.vendors.length) gaps.push("Inventory is empty — list your AI vendors in step 01 before anything else.");
+        critNoPlan.forEach(function(v){ gaps.push("“" + v.name + "” is High criticality with no exit plan."); });
+        if (!state.checker) gaps.push("No export has been checked yet — a vendor export is unproven until it passes step 02.");
+        else state.checker.checks.forEach(function(c){
+          if (c.status !== "pass") gaps.push("Export is missing: " + c.label.toLowerCase() + ".");
+        });
+        missing.forEach(function(c){ gaps.push("Contract gap: " + c.name + "."); });
+        if (unchecked.length && !missing.length) gaps.push(unchecked.length + " contract clauses still unchecked in step 04.");
+        if (!state.evidence.length) gaps.push("No deletion / revocation evidence logged yet (step 05).");
+        if (cs.done < cs.total) gaps.push("Exit checklist is " + pct + "% complete — " + (cs.total - cs.done) + " steps remain.");
+        if (!gaps.length) gaps.push("No open gaps detected in what you have entered. Keep the downloaded report with your evidence.");
+        $("gapList").innerHTML = gaps.slice(0, 8).map(function(g){ return "<li>" + esc(g) + "</li>"; }).join("");
+      }
+
+      /* ================= 7. REPORT ================= */
+      function buildReportData(){
+        var cs = checklistState();
+        var lines = [];
+        var today = new Date().toISOString().slice(0, 10);
+        lines.push("# AI Vendor Exit Report");
+        lines.push("Generated: " + today + " · Built locally with the AI Vendor Exit Kit · Operational guidance, not legal advice.");
+        lines.push("");
+        lines.push("## 1. Vendor inventory (" + state.vendors.length + ")");
+        if (state.vendors.length){
+          state.vendors.forEach(function(v){
+            lines.push("- **" + v.name + "** — " + v.category + " · Criticality: " + v.critical +
+              " · Owner: " + (v.owner || "—") + (v.renewal ? " · Renews/ends: " + v.renewal : "") +
+              " · Exit plan: " + v.plan + (v.data ? " · Holds: " + v.data : ""));
+          });
+        } else lines.push("- (empty — no vendors entered)");
+        lines.push("");
+        lines.push("## 2. Export-completeness check");
+        if (state.checker){
+          lines.push("Score: **" + state.checker.score + "%** · Format: " + state.checker.format +
+            " · Records checked: " + state.checker.stats.records + " · Fields: " + state.checker.stats.fields);
+          state.checker.checks.forEach(function(c){
+            lines.push("- " + (c.status === "pass" ? "✓" : "✗") + " " + c.label +
+              (c.status === "pass" ? " (found: " + c.found.join(", ") + ")" : " — MISSING. " + c.fix));
+          });
+          if (state.checker.issues.length){
+            lines.push("Row-level problems:");
+            state.checker.issues.forEach(function(t){ lines.push("- " + t); });
+          }
+        } else lines.push("- (not run — no export checked yet)");
+        lines.push("");
+        lines.push("## 3. Exit checklist — " + cs.done + " of " + cs.total + " done");
+        PHASES.forEach(function(p, pi){
+          lines.push("### Phase " + (pi + 1) + " — " + p.name + " (" + p.when + ")");
+          p.items.forEach(function(it, ii){
+            var box = $("task-" + pi + "-" + ii);
+            lines.push("- [" + (box && box.checked ? "x" : " ") + "] " + it[0]);
+          });
+        });
+        lines.push("");
+        lines.push("## 4. Contract clauses");
+        CLAUSES.forEach(function(c, i){
+          lines.push("- " + (contractStatus[i] || "Not checked") + " — " + c.name);
+        });
+        lines.push("");
+        lines.push("## 5. Access revocation");
+        REVOKE_STEPS.forEach(function(s, i){
+          var box = $("rev-" + i);
+          lines.push("- [" + (box && box.checked ? "x" : " ") + "] " + s[0]);
+        });
+        lines.push("");
+        lines.push("## 6. Deletion & revocation evidence log (" + state.evidence.length + ")");
+        if (state.evidence.length){
+          state.evidence.forEach(function(e){
+            lines.push("- " + e.action + " — " + e.type + (e.date ? " · " + e.date : "") + (e.ref ? " · Ref: " + e.ref : ""));
+          });
+        } else lines.push("- (no evidence logged yet)");
+        lines.push("");
+        lines.push("---");
+        lines.push("This report is operational guidance, not legal advice, and does not guarantee regulatory compliance.");
+        return lines.join("\n");
+      }
+
+      function renderReportPreview(md){
+        var html = esc(md)
+          .replace(/^# (.*)$/gm, "<h3>$1</h3>")
+          .replace(/^## (.*)$/gm, "<h4>$1</h4>")
+          .replace(/^### (.*)$/gm, "<h4>$1</h4>")
+          .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
+          .replace(/^- \[ \] (.*)$/gm, "☐ $1")
+          .replace(/^- \[x\] (.*)$/gm, "☑ $1")
+          .replace(/^- (.*)$/gm, "<li>$1</li>")
+          .replace(/^Generated: (.*)$/gm, '<span class="rmeta">Generated: $1</span>');
+        html = html.replace(/((?:<li>.*<\/li>\n?)+)/g, "<ul>$1</ul>");
+        html = html.split("\n").filter(function(l){ return l.trim() !== ""; }).join("\n");
+        $("reportPreview").innerHTML = html;
+      }
+
+      var lastReport = "";
+      $("refreshReport").addEventListener("click", function(){
+        lastReport = buildReportData();
+        renderReportPreview(lastReport);
+        $("reportMsg").textContent = "Report built from the current state of steps 01–06.";
+      });
+      $("downloadReport").addEventListener("click", function(){
+        if (!lastReport){ lastReport = buildReportData(); renderReportPreview(lastReport); }
+        var blob = new Blob([lastReport], { type: "text/markdown;charset=utf-8" });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "ai-vendor-exit-report.md";
+        document.body.appendChild(a); a.click();
+        setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 400);
+        $("reportMsg").textContent = "Downloaded ai-vendor-exit-report.md";
+      });
+      $("copyReport").addEventListener("click", function(){
+        if (!lastReport){ lastReport = buildReportData(); renderReportPreview(lastReport); }
+        function done(){ $("reportMsg").textContent = "Report copied to clipboard."; }
+        if (navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(lastReport).then(done, done);
+        } else { done(); }
+      });
+      /* ================= INIT ================= */
+      renderVendors();
+      renderEvidence();
+      updateChecklistUI();
+      refreshSummary();
+    })();
+    </script>
+  </body>
+</html>
